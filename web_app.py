@@ -18,7 +18,12 @@ CORS(app)
 
 @app.route("/", methods=["GET"])
 def home():
-    return send_from_directory(".", "index.html")
+    return send_from_directory(app.root_path, "index.html")
+
+
+@app.route("/healthz", methods=["GET"])
+def healthz():
+    return jsonify({"ok": True})
 
 
 @app.route("/analyze", methods=["POST"])
@@ -82,5 +87,7 @@ def analyze():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=8000, debug=True)
+    # Render/Cloud 런타임에서는 PORT 환경변수를 사용하고 0.0.0.0 바인딩이 필요
+    port = int(os.environ.get("PORT", "8000"))
+    app.run(host="0.0.0.0", port=port, debug=False)
 
