@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이프로애드 Adsync AI 리포트</title>
+  <style>
+    :root {
+      --brand: #1658d8;
+      --brand-2: #2d6bff;
+      --bg: #f4f7ff;
+      --card: #ffffff;
+      --text: #12203a;
+      --muted: #5e6b86;
+      --line: #d9e3ff;
+      --ok: #0a9a63;
+      --danger: #c93636;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef3ff 0%, #f7f9ff 35%, #f5f7fc 100%);
+    }
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 16px 36px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f46ba 0%, #2d6bff 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 70, 186, 0.25);
+      margin-bottom: 16px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+    .brand-sub {
+      margin: 6px 0 0;
+      opacity: 0.9;
+      font-size: 14px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(30, 60, 130, 0.06);
+    }
+    .title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #17356f;
+    }
+    label {
+      display: block;
+      margin: 10px 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #35508a;
+    }
+    input, select, button, textarea {
+      font-family: inherit;
+    }
+    input, select {
+      width: 100%;
+      border: 1px solid #cdd9fb;
+      border-radius: 10px;
+      background: #fff;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(24, 88, 216, 0.25);
+    }
+    .btn-secondary {
+      background: #eef3ff;
+      color: #274a92;
+      border: 1px solid #d6e2ff;
+    }
+    .status {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .status.ok { color: var(--ok); }
+    .status.error { color: var(--danger); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .kpi {
+      border: 1px solid #dce5ff;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fbfcff;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: #5370ac;
+      margin-bottom: 3px;
+    }
+    .kpi-value {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: #16397a;
+    }
+    .output-box {
+      width: 100%;
+      height: 420px;
+      resize: vertical;
+      border: 1px solid #cfdcfe;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      background: #fff;
+      color: #17284d;
+    }
+    .hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #6881b9;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .controls { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">이프로애드 Adsync AI 분석 대시보드</h1>
+          <p class="brand-sub">스프레드시트 링크 기반 광고 성과 분석 (Gemini / OpenAI)</p>
+        </div>
+        <div class="pill">Brand Blue UI</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 class="title">분석 설정</h2>
+
+        <label for="url">스프레드시트 URL</label>
+        <input type="text" id="url" placeholder="https://docs.google.com/spreadsheets/d/.../edit?gid=..." />
+
+        <div class="controls">
+          <div>
+            <label for="provider">AI 제공자</label>
+            <select id="provider">
+              <option value="gemini" selected>Gemini</option>
+              <option value="openai">OpenAI</option>
+              <option value="none">None (연결 테스트)</option>
+            </select>
+          </div>
+          <div>
+            <label for="model">모델명</label>
+            <input type="text" id="model" value="gemini-2.5-flash" />
+          </div>
+        </div>
+
+        <div class="controls">
+          <div>
+            <label for="retries">재시도 횟수</label>
+            <input type="number" id="retries" min="1" max="10" value="5" />
+          </div>
+          <div>
+            <label for="server">서버 주소 (배포 시 비워두기)</label>
+            <input type="text" id="server" value="" placeholder="로컬 테스트: http://127.0.0.1:8000" />
+          </div>
+        </div>
+
+        <div class="btns">
+          <button class="btn-primary" onclick="analyze()">AI 분석 실행</button>
+          <button class="btn-secondary" onclick="copyReport()">리포트 복사</button>
+          <button class="btn-secondary" onclick="downloadReport()">다운로드(.md)</button>
+        </div>
+        <div id="status" class="status">대기 중</div>
+        <p class="hint">비공개 시트는 링크 공개(보기) 또는 OAuth 인증 버전이 필요합니다.</p>
+      </article>
+
+      <article class="card">
+        <h2 class="title">핵심 KPI</h2>
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi"><div class="kpi-label">총 광고비</div><div class="kpi-value">-</div></div>
+          <div class="kpi"><div class="kpi-label">총 전환</div><div class="kpi-value">-</div></div>
+          <div class="kpi"><div class="kpi-label">ROAS</div><div class="kpi-value">-</div></div>
+          <div class="kpi"><div class="kpi-label">CTR</div><div class="kpi-value">-</div></div>
+          <div class="kpi"><div class="kpi-label">CVR</div><div class="kpi-value">-</div></div>
+          <div class="kpi"><div class="kpi-label">CPA</div><div class="kpi-value">-</div></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 class="title">AI 분석 리포트</h2>
+      <textarea id="output" class="output-box" readonly></textarea>
+    </section>
+  </div>
+
+  <script>
+    function formatMoney(v) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
+      return Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "원";
+    }
+    function formatNum(v) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
+      return Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 0 });
+    }
+    function formatPct(v) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
+      return Number(v).toFixed(2) + "%";
+    }
+    function setStatus(text, cls) {
+      const el = document.getElementById("status");
+      el.textContent = text;
+      el.className = "status" + (cls ? " " + cls : "");
+    }
+    function setKpis(summary) {
+      const kpiGrid = document.getElementById("kpiGrid");
+      const cards = [
+        ["총 광고비", formatMoney(summary?.total_cost)],
+        ["총 전환", formatNum(summary?.total_conv)],
+        ["ROAS", formatPct(summary?.roas)],
+        ["CTR", formatPct(summary?.ctr)],
+        ["CVR", formatPct(summary?.cvr)],
+        ["CPA", formatMoney(summary?.cpa)],
+      ];
+      kpiGrid.innerHTML = cards
+        .map(
+          ([label, value]) =>
+            `<div class="kpi"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div></div>`
+        )
+        .join("");
+    }
+
+    async function analyze() {
+      const url = document.getElementById("url").value.trim();
+      const provider = document.getElementById("provider").value;
+      const modelInput = document.getElementById("model").value.trim();
+      const retries = Number(document.getElementById("retries").value || 5);
+      const serverInput = document.getElementById("server").value.trim();
+      const server = serverInput || window.location.origin;
+      const model = modelInput || (provider === "gemini" ? "gemini-2.5-flash" : "gpt-4.1-mini");
+
+      if (!url) {
+        setStatus("스프레드시트 URL을 입력해주세요.", "error");
+        return;
+      }
+
+      setStatus("분석 요청 중...", "");
+      document.getElementById("output").value = "분석 중입니다. 잠시만 기다려주세요...";
+
+      try {
+        const res = await fetch(`${server}/analyze`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, provider, model, max_retries: retries }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          document.getElementById("output").value = "에러: " + (data.error || res.statusText);
+          setStatus("분석 실패: " + (data.error || res.statusText), "error");
+          setKpis(null);
+          return;
+        }
+        document.getElementById("output").value = data.report || "";
+        setKpis(data.summary || null);
+        setStatus("분석 완료", "ok");
+      } catch (e) {
+        document.getElementById("output").value = "요청 중 오류: " + e;
+        setStatus("서버 통신 오류: web_app.py 실행 여부와 주소를 확인하세요.", "error");
+        setKpis(null);
+      }
+    }
+
+    function copyReport() {
+      const text = document.getElementById("output").value;
+      if (!text) {
+        setStatus("복사할 리포트가 없습니다.", "error");
+        return;
+      }
+      navigator.clipboard.writeText(text)
+        .then(() => setStatus("리포트를 클립보드에 복사했습니다.", "ok"))
+        .catch(() => setStatus("클립보드 복사에 실패했습니다.", "error"));
+    }
+
+    function downloadReport() {
+      const text = document.getElementById("output").value;
+      if (!text) {
+        setStatus("다운로드할 리포트가 없습니다.", "error");
+        return;
+      }
+      const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      const ts = new Date().toISOString().slice(0, 19).replace(/[T:]/g, "-");
+      a.href = URL.createObjectURL(blob);
+      a.download = `adsync-ai-report-${ts}.md`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setStatus("리포트를 파일로 저장했습니다.", "ok");
+    }
+
+    document.getElementById("provider").addEventListener("change", (e) => {
+      const provider = e.target.value;
+      document.getElementById("model").value =
+        provider === "gemini" ? "gemini-2.5-flash" : (provider === "openai" ? "gpt-4.1-mini" : "");
+    });
+  </script>
+</body>
+</html>
+
